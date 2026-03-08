@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ಕರ್ನಾಟಕ ಪ್ರವಾಸಾತ್ಮಕ ಸಂಪೂರ್ಣ ವರದಿ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Kannada:wght@300;400;600;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #C9942A; --gold-light: #E8B84B; --forest: #1A3A2A; --forest-mid: #2D5A3D;
+      --earth: #8B4A2A; --cream: #F5EDD8; --night: #0A1A0F;
+      --text-light: #F0E8D0; --text-muted: #A89878;
+      --card-bg: rgba(26,58,42,0.6); --glass: rgba(255,255,255,0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Serif Kannada', 'Outfit', sans-serif; background: var(--night); color: var(--text-light); line-height: 1.6; }
+    
+    /* Nav */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 3rem; background: rgba(10,26,15,.95); backdrop-filter: blur(20px); border-bottom: 1px solid var(--glass); }
+    .nav-logo { font-family: 'Outfit', serif; font-size: 1.4rem; font-weight: 600; color: var(--cream); text-decoration: none; }
+    .nav-logo span { color: var(--gold); font-style: italic; }
+    .back-btn { padding: 0.5rem 1rem; border: 1px solid var(--gold); color: var(--gold); text-decoration: none; font-family: 'Outfit'; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em; transition: 0.3s; }
+    .back-btn:hover { background: var(--gold); color: var(--night); }
+
+    /* Hero */
+    .hero { position: relative; padding: 12rem 2rem 6rem; text-align: center; background: radial-gradient(ellipse at center, var(--forest-mid) 0%, var(--night) 70%); overflow: hidden; }
+    .hero::before { content: ''; position: absolute; inset: 0; background-image: url("https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=1600"); background-size: cover; background-position: center; opacity: 0.15; z-index: 0; mix-blend-mode: luminosity; }
+    .hero-content { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 4rem); font-weight: 700; color: var(--gold-light); margin-bottom: 1rem; line-height: 1.2; text-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+    .hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 700px; margin: 0 auto; font-weight: 300; }
+
+    /* Content */
+    .container { max-width: 1200px; margin: 0 auto; padding: 4rem 2rem; }
+    
+    .section-title { font-size: 2rem; color: var(--cream); border-bottom: 2px solid var(--forest-mid); padding-bottom: 1rem; margin-bottom: 2rem; display: inline-block; }
+    .intro-card { background: var(--card-bg); border: 1px solid var(--glass); padding: 2.5rem; border-radius: 12px; margin-bottom: 4rem; backdrop-filter: blur(10px); }
+    .intro-card h2 { color: var(--gold); margin-bottom: 1rem; font-size: 1.5rem; }
+    .intro-card ul { list-style: none; padding-left: 1rem; }
+    .intro-card li { margin-bottom: 0.8rem; position: relative; padding-left: 1.5rem; }
+    .intro-card li::before { content: '✦'; color: var(--gold); position: absolute; left: 0; }
+
+    /* Grid */
+    .district-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 2.5rem; margin-top: 3rem; }
+    .district-card { background: linear-gradient(145deg, rgba(26,58,42,0.4), rgba(10,26,15,0.8)); border: 1px solid rgba(201,148,42,0.15); border-radius: 16px; overflow: hidden; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s; position: relative; }
+    .district-card:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.4); border-color: rgba(201,148,42,0.4); }
+    
+    .card-img-wrap { height: 220px; overflow: hidden; position: relative; }
+    .card-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s; opacity: 0.8; }
+    .district-card:hover .card-img { transform: scale(1.05); opacity: 1; }
+    .card-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--night), transparent); }
+    
+    .card-content { padding: 2rem; position: relative; z-index: 2; margin-top: -40px; }
+    .card-title { font-size: 1.8rem; color: var(--gold-light); margin-bottom: 0.5rem; font-weight: 600; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
+    .card-intro { font-size: 1rem; color: var(--text-muted); margin-bottom: 1.5rem; font-style: italic; }
+    
+    .place-item { margin-bottom: 1.2rem; padding-bottom: 1.2rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .place-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .place-name { color: var(--cream); font-weight: 600; font-size: 1.1rem; margin-bottom: 0.3rem; display: flex; align-items: center; gap: 0.5rem; }
+    .place-name::before { content: '📍'; font-size: 0.9rem; }
+    .place-desc { font-size: 0.95rem; color: #D0C8B0; margin-bottom: 0.5rem; font-weight: 300; }
+    
+    .place-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: 0.8rem; font-family: 'Outfit', sans-serif; }
+    .meta-tag { background: rgba(201,148,42,0.1); color: var(--gold); padding: 0.2rem 0.6rem; border-radius: 4px; border: 1px solid rgba(201,148,42,0.2); }
+    
+    .info-box { background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 8px; margin-top: 1.5rem; border-left: 3px solid var(--forest-mid); font-size: 0.9rem; color: var(--text-muted); }
+    
+    .footer { text-align: center; padding: 4rem 2rem; border-top: 1px solid var(--glass); margin-top: 4rem; color: var(--text-muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">Karnataka <span>Explorer</span></a>
+    <a href="index.html" class="back-btn">← Back to Map</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>ಕರ್ನಾಟಕ ಪ್ರವಾಸಾತ್ಮಕ ಸಂಪೂರ್ಣ ವರದಿ</h1>
+      <p>ಕರ್ನಾಟಕದ 31 ಜಿಲ್ಲೆಗಳ ವಿಶ್ವಹಾರಿತ, ವ್ಯವಸ್ಥಿತ ಪ್ರವಾಸಾತ್ಮಕ ಕೈಪಿಡಿ.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="intro-card">
+      <h2>ಶೀಘ್ರ ಪರಿಚಯ ಮತ್ತು ವಿಧಾನಶಾಸ್ತ್ರ</h2>
+      <ul>
+        <li><strong>ಸಂಪತ್ತು:</strong> ಸರ್ಕಾರಿ ಪ್ರವಾಸೋದ್ಯಮ ತಾಣಗಳು, ಐತಿಹಾಸಿಕ ಪುಸ್ತಕಗಳು, ಪಯಣ-ಬ್ಲಾಗ್ಗಳು, ಯೂಟ್ಯೂಬ್ ವ್ಲಾಗ್ಗಳು.</li>
+        <li><strong>ಪ್ರಸ್ತುತಿ:</strong> ಎಲ್ಲಾ ಜಿಲ್ಲೆಗಳಿಗಾಗಿ ಐಟಂಗಳು ಏಕಮಾನ್ಯ ಫೀಲ್ಡ್ಗಳಾಗಿ ರೂಪಗೊಳ್ಳುತ್ತವೆ.</li>
+        <li><strong>ಒಟ್ಟು ಜಿಲ್ಲೆಗಳು:</strong> ಕರ್ನಾಟಕದಲ್ಲಿನ ಜಿಲೆಗಳ ಸಂಖ್ಯೆ — <strong>31</strong>.</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title">ಆಯ್ದ ನೈಸರ್ಗಿಕ ಮತ್ತು ಐತಿಹಾಸಿಕ ಹೈಲೈಟ್ಸ್</h2>
+
+    <div class="district-grid">
+      <!-- Bengaluru -->
+      <div class="district-card">
+        <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1596464518174-8846c4f82859?w=600" class="card-img" alt="Bengaluru"></div>
+        <div class="card-content">
+          <div class="card-title">1. ಬೆಂಗಳೂರು ನಗರ</div>
+          <div class="card-intro">ರಾಜ್ಯ ರಾಜಧಾನಿ, ಐಟಿ ಮತ್ತು ನಗರ ಸಂಸ್ಕೃತಿಯ ಕೇಂದ್ರ.</div>
+          
+          <div class="place-item">
+            <div class="place-name">ಬೆಂಗಳೂರು ಪ್ಯಾಲೆಸ್</div>
+            <div class="place-desc">ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಶೈಲ್ಯರಚನಾ ಪ್ಯಾಲೆಸ್; ಬ್ರಿಟಿಷ್-ಪ್ರೇರಿತ ನಿರ್ಮಾಣ. ಟ್ಯೂಡರ್ ಶೈಲಿಯ ವಾಸ್ತುಶಿಲ್ಪ.</div>
+            <div class="place-meta">
+              <span class="meta-tag">ಅಕ್ಟೋಬರ್ - ಫೆಬ್ರವರಿ</span>
+              <span class="meta-tag">ಮೈಸೂರಿನಿಂದ ~145 km</span>
+            </div>
+          </div>
+          
+          <div class="place-item">
+            <div class="place-name">ಲಾಲ್ ಬಾಗ್</div>
+            <div class="place-desc">ತೋಟ, ಗಾಜಿನ ಮನೆ; ಹಬ್ಬ ಹಾಗೂ ಬೋಟಾನಿಕಲ್ ಗ್ಲಾಸ್ ಹೌಸ್.</div>
+          </div>
+          
+          <div class="info-box">
+            <strong>ಪ್ರವಾಸಿ ಮಾಹಿತಿ:</strong> KIAL ವಿಮಾನ ನಿಲ್ದಾಣ (35-40 km). Recommended stay 2–4 days.
+          </div>
+        </div>
+      </div>
+
+      <!-- Mysuru -->
+      <div class="district-card">
+        <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=600" class="card-img" alt="Mysuru"></div>
+        <div class="card-content">
+          <div class="card-title">2. ಮೈಸೂರು</div>
+          <div class="card-intro">ಐತಿಹಾಸಿಕ ಮಾಯ್ಸೂರಿನ ರಾಜಕುಮಾರರ ಅರಮನೆಗಳು; ಸಂಸ್ಕೃತಿಯ ನಗರ.</div>
+          
+          <div class="place-item">
+            <div class="place-name">ಮೈಸೂರು ಅರಮನೆ</div>
+            <div class="place-desc">ರಾಜವಂಶದ ಪ್ರಧಾನ ಅರಮನೆ; ದೀಪೋತ್ಸವ ಬಂದರುತ್ತದೆ; ಅತ್ಯದ್ಭುತ ವಾಸ್ತುಶಿಲ್ಪ.</div>
+            <div class="place-meta"><span class="meta-tag">ಅಕ್ಟೋಬರ್ - ಫೆಬ್ರವರಿ</span></div>
+          </div>
+          
+          <div class="place-item">
+            <div class="place-name">ಚಾಮುಂಡಿ ಬೆಟ್ಟ</div>
+            <div class="place-desc">ಚಾಮುಂಡೇಶ್ವರಿ ದೇವಸ್ಥಾನ; ನಿತ್ಯದ ದರ್ಶನ.</div>
+          </div>
+          
+          <div class="info-box">
+            <strong>ಪ್ರವಾಸಿ ಮಾಹಿತಿ:</strong> Recommended stay 3–4 days. ಸಾಂಸ್ಕೃತಿಕ ಐಟಂಗಳು: ಮೈಸೂರು ಪಾಕ್, ರೇಷ್ಮೆ ಸೀರೆಗಳು.
+          </div>
+        </div>
+      </div>
+
+      <!-- Hampi -->
+      <div class="district-card">
+        <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=600" class="card-img" alt="Hampi"></div>
+        <div class="card-content">
+          <div class="card-title">3. ವಿಜಯನಗರ (ಹಂಪಿ)</div>
+          <div class="card-intro">ಯುನೆಸ್ಕೋ ವಿಶ್ವ ಹೇರಿಟೇಜ್ ಸೈಟ್; ವಿಜಯನಗರ ಅವಶೇಷಗಳು.</div>
+          
+          <div class="place-item">
+            <div class="place-name">ವಿರೂಪಾಕ್ಷ ದೇವಸ್ಥಾನ</div>
+            <div class="place-desc">ಹಂಪಿಯ ಪ್ರಮುಖ ದೇವಸ್ಥಾನ; ತುಂಗಭದ್ರಾ ನದಿ ತೀರ.</div>
+          </div>
+          
+          <div class="place-item">
+            <div class="place-name">ವಿಠ್ಠಲ ದೇವಸ್ಥಾನ & ಸಂಗೀತ ಚಕ್ರ</div>
+            <div class="place-desc">ಮಧ್ಯಯುಗದ ದೈತ್ಯಶಿಲ್ಪ; ಕಲ್ಲಿನ ರಥ ಮತ್ತು ಸಂಗೀತ ಕಂಬಗಳು.</div>
+          </div>
+          
+          <div class="info-box">
+            <strong>ಪ್ರವಾಸಿ ಮಾಹಿತಿ:</strong> Hospet nearest railhead; Bangalore ~340 km; 2–3 days stay.
+          </div>
+        </div>
+      </div>
+
+      <!-- Kodagu -->
+      <div class="district-card">
+        <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600" class="card-img" alt="Kodagu"></div>
+        <div class="card-content">
+          <div class="card-title">4. ಕೊಡಗು (Coorg)</div>
+          <div class="card-intro">ಕಾಫಿ ಬೆಟ್ಟಗಳು, ನೆಲದ ಅದ್ಭುತ ನೈಸರ್ಗಿಕ ಸುಂದರತೆ.</div>
+          
+          <div class="place-item">
+            <div class="place-name">ಪುರಮೂರು (ರಾಜಾಸ್ ಸೀಟ್)</div>
+            <div class="place-desc">ಮಡಿಕೇರಿ ಕಂದಾಯದ ಭವ್ಯ ನೋಟ; ಸೂರ್ಯಾಸ್ತ ವೀಕ್ಷಣೆಗೆ ಪ್ರಸಿದ್ಧ.</div>
+          </div>
+          
+          <div class="place-item">
+            <div class="place-name">ಅಬ್ಬೆ ಜಲಪಾತ</div>
+            <div class="place-desc">ಮಳೆಗಾಲದ ನಂತರದ ಭೇಟಿಗೆ ಅತ್ಯುತ್ತಮ ನೈಸರ್ಗಿಕ ಜಲಪಾತ.</div>
+          </div>
+          
+          <div class="info-box">
+            <strong>ವಿಶೇಷತೆ:</strong> ಕೊಡವ ಸಂಸ್ಕೃತಿ, ಕಾಫಿ ತೋಟಗಳು, ಮಾಂಸದ ಊಟ. Mangalore ~140 km.
+          </div>
+        </div>
+      </div>
+
+      <!-- Mangaluru -->
+      <div class="district-card">
+        <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600" class="card-img" alt="Mangaluru"></div>
+        <div class="card-content">
+          <div class="card-title">5. ದಕ್ಷಿಣ ಕನ್ನಡ</div>
+          <div class="card-intro">ಕರಾವಳಿ, ತಾಜಾ ಸಮುದ್ರ ಆಹಾರಗಳು, ಸುಂದರ ಬೀಚ್‌ಗಳು.</div>
+          
+          <div class="place-item">
+            <div class="place-name">ಪಣಂಬೂರು & ತಣ್ಣೀರುಭಾವಿ ಬೀಚ್</div>
+            <div class="place-desc">ಸಮುದ್ರ ತೀರದ ಸೌಂದರ್ಯ, ವಾಟರ್ ಸ್ಪೋರ್ಟ್ಸ್.</div>
+          </div>
+          
+          <div class="info-box">
+            <strong>ವಿಶೇಷತೆ:</strong> ಮಂಗಳೂರು ಮೀನಿನ ಸಾರು, ನೀರ್ ದೋಸೆ. Mangalore Airport & Railway Station.
+          </div>
+        </div>
+      </div>
+
+      <!-- Udupi & Others Combined -->
+      <div class="district-card">
+        <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=600" class="card-img" alt="Udupi"></div>
+        <div class="card-content">
+          <div class="card-title">6. ಇತರೆ ಪ್ರಮುಖ ಜಿಲ್ಲೆಗಳು</div>
+          <div class="card-intro">ಶ್ರೀ ಕೃಷ್ಣ ಮಠ, ಹೊಯ್ಸಳ ದೇವಾಲಯಗಳು, ಜಲಪಾತಗಳು.</div>
+          
+          <div class="place-item">
+            <div class="place-name">ಉಡುಪಿ & ಹಾಸನ</div>
+            <div class="place-desc">ಉಡುಪಿ ಶ್ರೀ ಕೃಷ್ಣ ಮಂದಿರ. ಬೇಲೂರು ಮತ್ತು ಹಳೇಬೀಡು ಹೊಯ್ಸಳ ದೇವಾಲಯಗಳು.</div>
+          </div>
+          
+          <div class="place-item">
+            <div class="place-name">ಶಿವಮೊಗ್ಗ & ಬಾಗಲಕೋಟೆ</div>
+            <div class="place-desc">ಜೋಗ ಜಲಪಾತ (Jog Falls). ಬಾದಾಮಿ ಗುಹೆಗಳು, ಐಹೊಳೆ, ಪಟ್ಟದಕಲ್ಲು.</div>
+          </div>
+          
+          <div class="info-box">
+            <strong>Adventure:</strong> ಸವಣದುರ್ಗ (rock climbing), ದಾಂಡೇಲಿ (river rafting), ಕುದುರೆಮುಖ ಚಾರಣ.
+          </div>
+        </div>
+      </div>
+      
+    </div>
+    
+  </div>
+
+  <div class="footer">
+    <p>Prepared by: Karnataka AI Explorer</p>
+    <p>This beautiful report has been automatically curated from comprehensive Kannada tourism datasets.</p>
+  </div>
+
+</body>
+</html>
