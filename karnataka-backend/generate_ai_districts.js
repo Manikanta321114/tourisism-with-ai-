@@ -1,3 +1,4 @@
+require('dotenv').config();
 const fs = require('fs');
 const path = require('path');
 const fetch = require('node-fetch') || globalThis.fetch;
@@ -37,11 +38,14 @@ const districtsList = [
   { id: 'vijayanagara', name: 'Vijayanagara' }
 ];
 
-const OXLO_API_KEY = 'sk_Ix6i2gQYf-_YHtp94CrTyHjQPhuNU1cPLIWX_bHyhlk';
+const OXLO_API_KEY = process.env.OXLO_API_KEY;
 const OXLO_API_URL = 'https://api.oxlo.ai/v1/chat/completions';
 const AI_MODEL = 'deepseek-r1-8b';
 
 async function generateDataForDistrict(district) {
+  if (!OXLO_API_KEY) {
+    throw new Error('OXLO_API_KEY environment variable is not set.');
+  }
   console.log(`Generating data for ${district.name}...`);
   
   const prompt = `Return a raw JSON object (and absolutely nothing else, no markdown formatting, no \`\`\`json blocks) containing rich tourism data for the district "${district.name}" in Karnataka. 

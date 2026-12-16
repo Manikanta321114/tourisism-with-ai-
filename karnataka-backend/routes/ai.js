@@ -3,7 +3,7 @@ const router = express.Router();
 // Use native fetch (Node 18+)
 const fetch = require('node-fetch') || globalThis.fetch;
 
-const OXLO_API_KEY = process.env.OXLO_API_KEY || process.env.DEEPSEEK_API_KEY || 'sk_Jx01ATSaZPyTlczpOeqxKirj1uZZbF8nhQVAQZHub74';
+const OXLO_API_KEY = process.env.OXLO_API_KEY || process.env.DEEPSEEK_API_KEY;
 const OXLO_API_URL = 'https://api.oxlo.ai/v1/chat/completions';
 const AI_MODEL = 'llama-3.2-3b';
 
@@ -53,6 +53,11 @@ Please do not output thinking steps like <think>...</think> in your final output
 `;
 
 async function callOxlo(messages, maxTokens) {
+  if (!OXLO_API_KEY) {
+    const err = new Error('AI service is not configured. Set OXLO_API_KEY in karnataka-backend/.env');
+    err.status = 503;
+    throw err;
+  }
   const payload = {
     model: AI_MODEL,
     messages: messages,

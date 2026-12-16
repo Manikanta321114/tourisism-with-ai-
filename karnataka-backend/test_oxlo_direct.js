@@ -1,8 +1,12 @@
+require('dotenv').config();
 const fetch = require('node-fetch') || globalThis.fetch;
 
 async function testOxlo() {
   const url = 'https://api.oxlo.ai/v1/chat/completions';
-  const apiKey = 'sk_Ix6i2gQYf-_YHtp94CrTyHjQPhuNU1cPLIWX_bHyhlk';
+  const apiKey = process.env.OXLO_API_KEY;
+  if (!apiKey) {
+    throw new Error('OXLO_API_KEY environment variable is not set.');
+  }
   
   const payload = {
     model: 'deepseek-r1-8b',
